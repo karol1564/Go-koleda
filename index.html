@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c70"><meta name="description" content="Go Kolęda — mapa rejonów, kalendarz i asystent AI.">
+<title>Go Kolęda | Dobczyce</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="mark">✦</span><span>GO KOLĘDA<small>PARAFIA • DOBCZYCE</small></span></a>
+<button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+<nav id="nav"><a href="#mapa">Mapa</a><a href="#kalendarz">Kalendarz</a><a href="#rejony">Rejony</a><a href="#powiadomienia">Powiadomienia</a><a href="#ai">Asystent AI</a></nav></header>
+<main>
+<section class="hero"><div><span class="eyebrow">PORTAL KOLĘDOWY</span><h1>Go Kolęda<span>.</span></h1><p>Najważniejsze informacje o wizycie duszpasterskiej w jednym miejscu.</p><a class="btn primary" href="#mapa">Otwórz mapę</a> <a class="btn light" href="#kalendarz">Zobacz kalendarz</a></div><div class="hero-art" aria-hidden="true"><div class="halo">✦</div><b>✝</b><small>DOBRA NOWINA<br><strong>BLISKO CIEBIE</strong></small></div></section>
+<section class="stats"><article><i>⌖</i><div><b>Mapa rejonów</b><small>Sprawdź planowane trasy</small></div></article><article><i>▦</i><div><b>Terminarz</b><small>Daty i godziny kolędy</small></div></article><article><i>✧</i><div><b>Asystent AI</b><small>Pomoc w pytaniach</small></div></article></section>
+
+<section class="section" id="mapa"><div class="heading"><div><span class="eyebrow">PLAN WIZYT</span><h2>Mapa kolędy</h2><p>Mapa Classic z poglądowymi rejonami.</p></div><span class="pill">● PLAN REJONÓW</span></div>
+<div class="map-layout"><div id="map" aria-label="Mapa Dobczyc"></div><aside><h3>Wybierz rejon</h3><p class="muted">Rejony są przykładowe — ich granice wymagają zatwierdzenia.</p>
+<button class="zone-choice active" data-zone="center"><i class="dot blue"></i><span><b>Centrum Dobczyc</b><small>Rejon poglądowy</small></span>›</button>
+<button class="zone-choice" data-zone="north"><i class="dot gold"></i><span><b>Północ</b><small>Rejon poglądowy</small></span>›</button>
+<button class="zone-choice" data-zone="south"><i class="dot green"></i><span><b>Południe</b><small>Rejon poglądowy</small></span>›</button>
+<div class="notice">Mapa nie pokazuje rzeczywistej lokalizacji księdza. Granice są przykładowe.</div></aside></div></section>
+
+<section class="section split" id="kalendarz"><div><span class="eyebrow">TERMINY</span><h2>Kalendarz kolędy</h2><p>Wybierz datę, aby sprawdzić opublikowane informacje.</p><div class="calendar"><div class="cal-head"><button id="prevMonth" aria-label="Poprzedni miesiąc">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="Następny miesiąc">›</button></div><div class="cal-grid" id="calendar"></div></div></div>
+<div class="event-card"><span class="eyebrow">WYBRANY DZIEŃ</span><h3 id="selectedDate">Wybierz datę</h3><p id="eventInfo">Terminy pojawią się po zatwierdzeniu harmonogramu przez parafię.</p><div class="notice">Brak oficjalnego harmonogramu w tej wersji demonstracyjnej.</div></div></section>
+
+<section class="section" id="rejony"><div class="heading"><div><span class="eyebrow">ORGANIZACJA</span><h2>Rejony kolędowe</h2><p>Lista przykładowa do uzupełnienia przez administratora.</p></div></div>
+<div class="zone-grid"><article><i class="dot blue"></i><h3>Centrum Dobczyc</h3><p>Granice i ulice do zatwierdzenia.</p><small>Do uzupełnienia</small></article><article><i class="dot gold"></i><h3>Północ</h3><p>Granice i ulice do zatwierdzenia.</p><small>Do uzupełnienia</small></article><article><i class="dot green"></i><h3>Południe</h3><p>Granice i ulice do zatwierdzenia.</p><small>Do uzupełnienia</small></article></div></section>
+
+<section class="section split" id="powiadomienia"><div><span class="eyebrow">BĄDŹ NA BIEŻĄCO</span><h2>Powiadomienia</h2><p>Włącz powiadomienia przeglądarki na tym urządzeniu.</p><button class="btn primary" id="enableNotifications">Włącz powiadomienia</button><p class="muted" id="notificationStatus">Powiadomienia są wyłączone.</p></div>
+<div class="event-card"><span class="eyebrow">TEST</span><h3>Komunikaty</h3><p>Możesz sprawdzić lokalne powiadomienie testowe. Automatyczne powiadomienia o nowych ogłoszeniach wymagają dalszej konfiguracji usługi push.</p><button class="btn light" id="testNotification">Wyślij test</button></div></section>
+
+<section class="ai-section" id="ai"><div><span class="eyebrow">POMOC 24/7</span><h2>Asystent Go Kolęda</h2><p>Zadaj pytanie zwykłym językiem. Po skonfigurowaniu klucza API czat będzie korzystać z modelu AI.</p><div class="checks">✓ Naturalne pytania<br>✓ Pomoc po polsku<br>✓ Pomoc w obsłudze portalu</div></div>
+<div class="chat"><div class="chat-title"><span class="bot-icon">✦</span><div><b>Asystent AI</b><small id="aiStatus">Sprawdzanie połączenia…</small></div></div><div class="messages" id="messages"><div class="bubble bot">Cześć! Jestem asystentem Go Kolęda. W czym mogę pomóc?</div></div>
+<form id="chatForm"><input id="chatInput" maxlength="2000" placeholder="Napisz wiadomość…" required autocomplete="off"><button aria-label="Wyślij">➤</button></form><small class="chat-foot">Nie wpisuj danych osobowych ani prywatnych adresów.</small></div></section>
+</main>
+<footer><div class="brand"><span class="mark">✦</span><span>GO KOLĘDA<small>DOBCZYCE</small></span></div><p>Oficjalne terminy i komunikaty wymagają zatwierdzenia przez parafię.</p><small>© 2026 Go Kolęda</small></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script>
+</body></html>
